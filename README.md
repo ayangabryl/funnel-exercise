@@ -2,8 +2,8 @@
 
 A complete redesign of the marketing funnel at `britequant.com/q8dLy5`: same journey (watch, register, confirm the call), new experience.
 
-- **Live:** https://britequant-funnel.ayangabryl.workers.dev
-- **Short version for review:** https://britequant-funnel.ayangabryl.workers.dev/?demo opens access after 45 seconds instead of 8:36, just after the first point is noted and ticked, so the whole funnel can be walked through quickly.
+- **Live:** https://funnel-exercise.ayangabryl.com
+- **Short version for review:** https://funnel-exercise.ayangabryl.com/?demo opens access after 45 seconds instead of 8:36, just after the first point is noted and ticked, so the whole funnel can be walked through quickly.
 
 ## The idea
 
@@ -88,7 +88,7 @@ Tracking keeps the original's event names (`vsl_started`, `content_unlocked`, `f
 | Framework | Astro 7, static output | Ships HTML and CSS; no framework runtime in the browser |
 | Script | TypeScript, no UI library | About 16 KB gzipped for the whole funnel, NumberFlow included |
 | Video | Mux HLS: native on iPhone, hls.js elsewhere | Fetched after the page has settled, run on the first tap |
-| Hosting | Cloudflare Workers with static assets | Pages from the edge; the API routes run beside them |
+| Hosting | Cloudflare Workers with static assets, on a custom domain | Pages from the edge; the API routes run beside them. A domain of its own, because shared `workers.dev` addresses are blocked by many company and ISP DNS filters |
 | Database | Cloudflare D1 (SQLite) | Leads are stored; the spots count is real |
 | Fonts | Inter through Astro's Fonts API | Self-hosted, subset, preloaded |
 | Motion | CSS, View Transitions, four snippets from transitions.dev, NumberFlow | NumberFlow (MIT, about 6 KB) rolls the two numbers that change: the spots left and the hold clock |
