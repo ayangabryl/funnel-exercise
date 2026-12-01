@@ -1,0 +1,21 @@
+// Cloudflare Workers settings. `astro build` merges these into dist/server/wrangler.json, which is what gets deployed.
+{
+  "name": "britequant-funnel",
+  "compatibility_date": "2026-11-23",
+  "compatibility_flags": ["nodejs_compat"],
+
+  // Leads are stored in D1 (SQLite). Schema: migrations/. Apply with `npm run db:migrate`.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "britequant-funnel-leads",
+      "database_id": "1d0dfbf6-8a1f-4766-bf53-c95b1fbbef63",
+      "migrations_dir": "migrations"
+    }
+  ]
+
+  // Secrets (set with `wrangler secret put`, never committed):
+  //   ADMIN_KEY   opens /leads?key=...
+  // Optional variable:
+  //   PLACES_LEFT how many of the 250 places were free before any registration here (default 37)
+}
