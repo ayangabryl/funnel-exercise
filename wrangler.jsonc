@@ -4,6 +4,11 @@
   "compatibility_date": "2026-11-23",
   "compatibility_flags": ["nodejs_compat"],
 
+  // Served from a domain of our own: shared workers.dev addresses are blocked by many company networks and filters.
+  // The workers.dev address stays on as a second way in.
+  "routes": [{ "pattern": "funnel-exercise.ayangabryl.com", "custom_domain": true }],
+  "workers_dev": true,
+
   // Leads are stored in D1 (SQLite). Schema: migrations/. Apply with `npm run db:migrate`.
   "d1_databases": [
     {
