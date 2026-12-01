@@ -1,0 +1,82 @@
+---
+// A private page listing the leads the funnel has stored, newest first. It opens only with the secret key:
+// /leads?key=...  Without the right key it answers 404, so its existence is not advertised.
+import { checkpoints, places } from '../config/funnel';
+import Base from '../layouts/Base.astro';
+import { isAdmin, latestLeads, placesLeft, type StoredLead } from '../lib/leads';
+
+export const prerender = false;
+
+if (!isAdmin(Astro.url.searchParams.get('key'))) return new Response('Not found', { status: 404 });
+
+const leads: StoredLead[] = await latestLeads();
+const left = await placesLeft(places.total);
+
+const parse = (text: string): Record<string, string> => {
+  try {
+    return JSON.parse(text) as Record<string, string>;
+  } catch {
+    return {};
+  }
+};
+
+/** The visitor's answers as the short phrases the specialist would read. */
+const answerChips = (lead: StoredLead): string[] => {
+  const answers = parse(lead.answers);
+  return checkpoints.flatMap((checkpoint) => checkpoint.answers.filter((answer) => answer.label === answers[checkpoint.id]).map((answer) => answer.chip));
+};
+
+const campaign = (lead: StoredLead): string => Object.entries(parse(lead.attribution)).map(([key, value]) => `${key}: ${value}`).join(' · ');
+const when = (lead: StoredLead): string => lead.created_at.replace('T', ' ').replace('Z', ' UTC');
+
+Astro.response.headers.set('cache-control', 'no-store');
+Astro.response.headers.set('x-robots-tag', 'noindex, nofollow');
+---
+
+<Base title="Leads · britequant" description="Leads stored by the funnel.">
+  <meta slot="head" name="robots" content="noindex, nofollow" />
+  <main>
+    <header>
+      <h1 class="headline">Leads</h1>
+      <p>{leads.length} stored · {left} of {places.total} spots left</p>
+    </header>
+
+    {leads.length === 0 && <p class="empty">No one has registered yet. Complete the funnel once and the lead appears here.</p>}
+
+    <ol>
+      {leads.map((lead) => (
+        <li>
+          <div class="who">
+            <b>{lead.first_name} {lead.last_name}</b>
+            <span>{when(lead)}</span>
+          </div>
+          <div class="reach">
+            <a href={`mailto:${lead.email}`}>{lead.email}</a>
+            <a href={`tel:${lead.phone}`}>{lead.phone}</a>
+          </div>
+          {answerChips(lead).length > 0 && <div class="chips">{answerChips(lead).map((chip) => <span>{chip}</span>)}</div>}
+          {campaign(lead) && <p class="campaign">{campaign(lead)}</p>}
+        </li>
+      ))}
+    </ol>
+  </main>
+</Base>
+
+<style is:global>
+  /* A list to read top to bottom, so unlike the funnel this page scrolls. */
+  body { overflow: auto; background: var(--color-film); }
+</style>
+
+<style>
+  main { max-width: 720px; margin-inline: auto; padding: var(--space-6) var(--space-4) var(--space-8); }
+  header p, .empty { margin-top: var(--space-2); color: var(--color-text-soft); font-variant-numeric: tabular-nums; }
+  ol { margin-top: var(--space-5); display: grid; gap: var(--space-3); }
+  li { padding: var(--space-4); border-radius: var(--radius-md); background: var(--color-sheet); }
+  .who, .reach { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-1) var(--space-4); }
+  .who span { color: var(--color-text-soft); font-size: var(--text-small); font-variant-numeric: tabular-nums; }
+  .reach { margin-top: var(--space-2); font-size: var(--text-small); }
+  .reach a { min-height: var(--hit-min); display: inline-flex; align-items: center; text-underline-offset: 3px; overflow-wrap: anywhere; }
+  .chips { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-1); }
+  .chips span { display: inline-flex; align-items: center; min-height: var(--space-6); padding-inline: var(--space-3); border-radius: var(--radius-full); background: var(--color-raised); font-size: var(--text-small); }
+  .campaign { margin-top: var(--space-2); color: var(--color-text-soft); font-size: var(--text-caption); overflow-wrap: anywhere; }
+</style>
