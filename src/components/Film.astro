@@ -1,0 +1,107 @@
+---
+// The film: a poster that paints first, a silent opening clip over it, then the briefing itself.
+// Chapter bars, the brand and the step sit on top; the whole surface is the play and pause control.
+import { getImage } from 'astro:assets';
+import phonePoster from '../assets/opening-phone.jpg';
+// Imported so the build gives each clip a hashed address, which is cached for good like every other asset.
+import phoneClip from '../assets/opening-phone.mp4?url';
+import wideClip from '../assets/opening-wide.mp4?url';
+import widePoster from '../assets/opening-wide.jpg';
+import { brand, chapterBounds } from '../config/funnel';
+import Icon from './Icon.astro';
+
+const phone = await getImage({ src: phonePoster, widths: [390, 576], format: 'webp', quality: 62 });
+const wide = await getImage({ src: widePoster, widths: [960, 1280], format: 'webp', quality: 62 });
+const chapterLengths = chapterBounds.slice(1).map((end, index) => end - chapterBounds[index]);
+---
+
+<section class="film" aria-label="The briefing">
+  <picture>
+    <source media="(min-width: 900px)" srcset={wide.srcSet.attribute} sizes="(min-width: 900px) calc(100vw - 440px), 100vw" />
+    <img class="poster" src={phone.src} srcset={phone.srcSet.attribute} sizes="100vw" width="576" height="720" alt="" fetchpriority="high" decoding="async" />
+  </picture>
+  <video class="opening" id="opening" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" data-phone={phoneClip} data-wide={wideClip}></video>
+  <video class="briefing" id="briefing" playsinline preload="none"></video>
+
+  <header class="head">
+    <div class="chapters" id="chapters" aria-hidden="true">
+      {chapterLengths.map((length) => <i style={`--length:${length}`} />)}
+    </div>
+    <div class="meta"><b>{brand}</b><span class="t-text-swap" id="step">Step 1 of 3</span></div>
+  </header>
+
+  <button class="surface" id="filmToggle" type="button" aria-label="Tap for sound">
+    <span class="pill">
+      <Icon name="speaker-high-fill" class="icon-sound" />
+      <Icon name="play-fill" class="icon-play" />
+      <Icon name="arrow-clockwise-bold" class="icon-retry" />
+      <span class="t-text-swap" id="pillLabel">Tap for sound</span>
+    </span>
+  </button>
+
+  <button class="mute" id="mute" type="button" aria-label="Mute" aria-pressed="false">
+    <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
+  </button>
+</section>
+
+<style>
+  /* The film knows its own size, so what sits on it can step aside when it becomes a thin strip. */
+  .film { position: relative; container-type: size; background: var(--color-film); color: var(--color-on-film); }
+  /* --zoom is set while the sheet is dragged down: the picture scales up from its top edge to follow the sheet, so no gap
+     opens between them. It is a transform, never a resize: resizing a playing video every frame stalls a phone. */
+  .poster, video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(var(--zoom, 1)); transform-origin: 50% 0; transition: transform var(--dur-state) var(--ease-drawer); }
+  video { opacity: 0; transition: opacity var(--dur-scene) var(--ease-out), transform var(--dur-state) var(--ease-drawer); }
+  :global([data-dragging]) :is(.poster, video) { transition: none; }
+  .opening[data-ready] { opacity: 1; }
+
+  /* A shade under the bars so they read on any frame, and a scrim when the film is stopped. */
+  .film::before { content: ""; position: absolute; inset: 0 0 auto; z-index: 1; height: var(--space-9); background: linear-gradient(to bottom, oklch(0 0 0 / 0.6), transparent); pointer-events: none; }
+  .film::after { content: ""; position: absolute; inset: 0; z-index: 1; background: var(--color-scrim); opacity: 0; transition: opacity var(--dur-state) var(--ease-out); pointer-events: none; }
+
+  .head { position: absolute; z-index: 3; inset: calc(var(--space-3) + var(--safe-top)) var(--space-4) auto; pointer-events: none; }
+  .chapters { display: flex; gap: var(--space-1); }
+  .chapters i { position: relative; flex: var(--length); height: 3px; overflow: hidden; border-radius: var(--radius-full); background: var(--color-film-track); }
+  /* Two fills per bar: how far the visitor has ever got (dimmer), and where the film is now (white). On a first watch
+     they move together; on a rewatch the white one starts again while the dimmer one remembers. */
+  .chapters i::before, .chapters i::after { content: ""; position: absolute; inset: 0; transform-origin: left; transition: transform var(--dur-state) linear; }
+  .chapters i::before { background: oklch(1 0 0 / 0.45); transform: scaleX(var(--reached, 0)); }
+  .chapters i::after { background: var(--color-on-film); transform: scaleX(var(--filled, 0)); }
+  .meta { display: flex; justify-content: space-between; align-items: center; margin-top: var(--space-3); font-size: var(--text-small); font-variant-numeric: tabular-nums; }
+  .meta b { font-size: var(--text-body); font-weight: var(--weight-semibold); letter-spacing: var(--tracking-heading); }
+
+  .surface { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; width: 100%; }
+  .pill { position: relative; display: inline-flex; align-items: center; gap: var(--space-3); min-height: var(--control); padding: 0 var(--space-5) 0 var(--space-4); border-radius: var(--radius-full); background: var(--color-on-film); color: var(--color-film); font-size: var(--text-lead); font-weight: var(--weight-semibold); animation: pop-in var(--dur-scene) var(--ease-out) 400ms both; transition: opacity var(--dur-state) var(--ease-out), scale var(--dur-state) var(--ease-out); }
+  .pill .icon { display: none; }
+  /* The ring that invites the first tap. It stops once the film has started. */
+  .pill::after { --ring-x: 1.22; --ring-y: 1.7; content: ""; position: absolute; inset: 0; border-radius: inherit; border: 2px solid var(--color-on-film); opacity: 0; pointer-events: none; }
+  :global([data-playback="idle"]) .pill::after { animation: ring-pulse 1.8s var(--ease-out) 1s infinite; }
+
+  .mute { position: absolute; z-index: 3; top: calc(var(--space-7) + var(--safe-top)); right: var(--space-2); display: none; place-items: center; width: var(--hit-min); height: var(--hit-min); border-radius: var(--radius-full); background: var(--color-chip); }
+  .bars { display: flex; align-items: center; gap: 3px; height: var(--space-4); }
+  .bars i { width: 3px; height: 100%; border-radius: var(--radius-full); background: var(--color-on-film); animation: equalise 800ms var(--ease-move) infinite alternate; }
+  .bars i:nth-child(2) { animation-delay: -260ms; }
+  .bars i:nth-child(3) { animation-delay: -520ms; }
+
+  /* Playback states, set on the page by scripts/page.ts */
+  :global([data-playback="idle"]) .pill .icon-sound, :global([data-playback="paused"]) .pill .icon-play, :global([data-playback="failed"]) .pill .icon-retry { display: inline-grid; }
+  :global([data-playback="playing"]) .pill { opacity: 0; scale: 0.9; animation: none; }
+  :global([data-playback="paused"]) .pill, :global([data-playback="failed"]) .pill { animation: none; }
+  :global([data-playback="paused"]) .film::after, :global([data-playback="failed"]) .film::after { opacity: 1; }
+  :global(.page:not([data-playback="idle"])) .briefing { opacity: 1; }
+  :global(.page:not([data-playback="idle"])) .opening { opacity: 0; }
+  :global([data-playback="playing"]) .mute, :global([data-playback="paused"]) .mute { display: grid; }
+  :global([data-playback="paused"]) .bars i, .mute[aria-pressed="true"] .bars i { animation: none; transform: scaleY(0.25); }
+  :global([data-keyboard]) .mute { display: none; }
+  /* When the sheet needs the room the film is a thin strip, and the pill would sit on top of the brand line. */
+  @container (max-height: 150px) {
+    .pill { display: none; }
+  }
+
+  @keyframes equalise { to { transform: scaleY(0.3); } }
+
+  @media (min-width: 900px) {
+    .head { inset: var(--space-5) var(--space-7) auto var(--space-6); }
+    .mute { top: auto; right: var(--space-7); bottom: var(--space-5); }
+    .pill { min-height: var(--space-8); padding: 0 var(--space-6) 0 var(--space-5); font-size: var(--text-heading); }
+  }
+</style>

@@ -1,0 +1,493 @@
+[
+  {
+    "id": "notice",
+    "tab": "Notice",
+    "title": "About this site",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "All content on this page is for educational and informational purposes only. We make no guarantee of results, earnings, or income. Any figures, examples, or case studies shown are not typical and should not be interpreted as a promise or guarantee of what you will achieve. Individual results depend on many factors, including your background, effort, and market conditions. You are solely responsible for your own decisions and outcomes. By submitting your details you consent to be contacted by email, phone, or SMS regarding this offer."
+      },
+      {
+        "type": "paragraph",
+        "text": "This site is not a part of Facebook, Facebook Inc., Meta, Meta Platforms Inc., Instagram, YouTube, Google, or TikTok, and it is not endorsed by any of them in any way."
+      },
+      {
+        "type": "paragraph",
+        "text": "FACEBOOK and META are trademarks of Meta Platforms, Inc. INSTAGRAM is a trademark of Instagram, LLC. YOUTUBE and GOOGLE are trademarks of Google LLC. TIKTOK is a trademark of ByteDance Ltd."
+      },
+      {
+        "type": "paragraph",
+        "text": "britequant © 2026. All rights reserved"
+      }
+    ]
+  },
+  {
+    "id": "results",
+    "tab": "Results",
+    "title": "Results Disclaimer",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Legal Disclaimer"
+      },
+      {
+        "type": "paragraph",
+        "text": "The statements presented here are depictions of individual results. Performance may vary and actual results are not guaranteed. Testimonials and endorsements are portrayed by compensated actors and are not representative of all customers."
+      },
+      {
+        "type": "paragraph",
+        "text": "Every effort has been made to accurately represent this product and its potential. There is no guarantee that you will achieve any particular outcome using the techniques and ideas in these materials. Examples in these materials are not to be interpreted as a promise or guarantee of results. Outcomes are entirely dependent on the person using our product, ideas and techniques. We do not purport this as a shortcut to success."
+      },
+      {
+        "type": "paragraph",
+        "text": "Any claims made of actual outcomes or examples of actual results can be verified upon request. Your level of success in attaining the results claimed in our materials depends on the time you devote to the course, ideas and techniques mentioned, your resources, knowledge and various skills. Since these factors differ according to individuals, we cannot guarantee your success or results. Nor are we responsible for any of your actions. All screenshots, proof and photos are for illustration purposes only."
+      },
+      {
+        "type": "paragraph",
+        "text": "Materials in our product and our website may contain information that includes or is based upon forward-looking statements within the meaning of the securities litigation reform act of 1995. Forward-looking statements give our expectations or forecasts of future events. You can identify these statements by the fact that they do not relate strictly to historical or current facts. They use words such as \"anticipate\", \"estimate\", \"expect\", \"project\", \"intend\", \"plan\", \"believe\", and other words and terms of similar meaning in connection with a description of potential results or projected performance."
+      },
+      {
+        "type": "paragraph",
+        "text": "Any and all forward looking statements here or on any of our sales material are intended to express our opinion of potential results. Many factors will be important in determining your actual results and no guarantees are made that you will achieve results similar to ours or anybody else's, in fact no guarantees are made that you will achieve any results from our ideas and techniques in our material."
+      }
+    ]
+  },
+  {
+    "id": "privacy",
+    "tab": "Privacy",
+    "title": "Privacy Policy",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "britequant (\"we,\" \"us,\" or \"our\") is committed to protecting and respecting your privacy. This Privacy Policy explains how we collect, use, and disclose your information when you visit our website britequant.com (the \"Site\"). Please read the following carefully to understand our views and practices regarding your personal data and how we will treat it."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "1. Information We Collect"
+      },
+      {
+        "type": "paragraph",
+        "text": "We may collect and process the following information about you:"
+      },
+      {
+        "type": "list",
+        "items": [
+          {
+            "lead": "Personal Information:",
+            "text": "This includes your name, email address, phone number, or any other details you voluntarily provide through forms or subscriptions on the Site."
+          },
+          {
+            "lead": "Usage Data:",
+            "text": "Information on how you use our website, including your IP address, browser type, pages visited, and time spent on pages."
+          },
+          {
+            "lead": "Cookies:",
+            "text": "Small data files stored on your device that help us understand your preferences and improve your experience."
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "2. How We Use Your Information"
+      },
+      {
+        "type": "paragraph",
+        "text": "We use the information we collect for the following purposes:"
+      },
+      {
+        "type": "list",
+        "items": [
+          {
+            "text": "To provide, maintain, and improve our website and services."
+          },
+          {
+            "text": "To communicate with you, including responding to inquiries, sending newsletters, or providing updates."
+          },
+          {
+            "text": "To analyze the use of our website to improve our content, layout, and user experience."
+          },
+          {
+            "text": "To comply with legal obligations."
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "3. How We Share Your Information"
+      },
+      {
+        "type": "paragraph",
+        "text": "We do not sell, trade, or otherwise transfer your personal information to outside parties, except in the following cases:"
+      },
+      {
+        "type": "list",
+        "items": [
+          {
+            "lead": "Service Providers:",
+            "text": "We may share information with third-party service providers who assist us in operating our website or providing services, such as email marketing or analytics."
+          },
+          {
+            "lead": "Legal Compliance:",
+            "text": "We may disclose your information if required by law, regulation, or legal process."
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "4. Cookies and Tracking Technologies"
+      },
+      {
+        "type": "paragraph",
+        "text": "We use cookies and similar tracking technologies to enhance your experience on our website. You can control the use of cookies through your browser settings. However, disabling cookies may affect the functionality of the Site. For more details, see our Cookie Policy."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "5. Your Data Protection Rights"
+      },
+      {
+        "type": "paragraph",
+        "text": "You have the following rights regarding your personal data:"
+      },
+      {
+        "type": "list",
+        "items": [
+          {
+            "lead": "Access:",
+            "text": "You have the right to request a copy of the personal information we hold about you."
+          },
+          {
+            "lead": "Correction:",
+            "text": "You can request that we correct any inaccuracies in your personal data."
+          },
+          {
+            "lead": "Deletion:",
+            "text": "You may request that we delete your personal data, subject to legal obligations."
+          },
+          {
+            "lead": "Opt-Out:",
+            "text": "You can unsubscribe from our marketing emails by following the unsubscribe link in those emails."
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "6. Data Security"
+      },
+      {
+        "type": "paragraph",
+        "text": "We use appropriate security measures to protect your personal data from unauthorized access, disclosure, or alteration. However, please note that no method of transmission over the Internet is completely secure."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "7. Changes to This Privacy Policy"
+      },
+      {
+        "type": "paragraph",
+        "text": "We may update this Privacy Policy from time to time. Any changes will be posted on this page with an updated revision date."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "8. Contact Us"
+      },
+      {
+        "type": "paragraph",
+        "text": "If you have any questions about this Privacy Policy, please contact us at:"
+      },
+      {
+        "type": "paragraph",
+        "text": "[email protected] 33 Queen Street, London, England, EC4R 1AP, United Kingdom +44 20 3727 5537"
+      }
+    ]
+  },
+  {
+    "id": "terms",
+    "tab": "Terms",
+    "title": "Terms and Conditions",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Welcome to britequant. These terms and conditions outline the rules and regulations for the use of britequant.com website."
+      },
+      {
+        "type": "paragraph",
+        "text": "By accessing this website, we assume you accept these terms and conditions. Do not continue to use britequant if you do not agree to all of the terms and conditions stated on this page."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "1. Use of the Website"
+      },
+      {
+        "type": "paragraph",
+        "text": "By accessing this website, you agree to comply with these Terms and Conditions and all applicable laws and regulations. You agree that you will not use the Site for any unlawful or prohibited activities."
+      },
+      {
+        "type": "paragraph",
+        "text": "You may:"
+      },
+      {
+        "type": "list",
+        "items": [
+          {
+            "text": "View and download material for personal, non-commercial use, provided that you keep all copyright or other proprietary notices intact."
+          },
+          {
+            "text": "Participate in any interactive features or services offered on the Site, following the rules associated with those features."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "You may not:"
+      },
+      {
+        "type": "list",
+        "items": [
+          {
+            "text": "Republish material from this website without permission."
+          },
+          {
+            "text": "Sell, rent, or sub-license material from the website."
+          },
+          {
+            "text": "Reproduce, duplicate, or copy material from the website."
+          },
+          {
+            "text": "Use the Site in a way that could harm, disable, overburden, or impair any britequant servers or the networks connected to any britequant server."
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "2. Intellectual Property"
+      },
+      {
+        "type": "paragraph",
+        "text": "Unless otherwise stated, britequant and/or its licensors own the intellectual property rights for all material on this website. All intellectual property rights are reserved. You may access material from britequant for your own personal use, subject to restrictions set in these terms and conditions."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "3. User Content"
+      },
+      {
+        "type": "paragraph",
+        "text": "Certain parts of this website may offer users the opportunity to post comments, feedback, or other material (collectively, \"User Content\"). You are responsible for ensuring that your User Content does not violate any laws or the rights of any third party."
+      },
+      {
+        "type": "paragraph",
+        "text": "By submitting User Content, you grant britequant a non-exclusive, royalty-free, perpetual, irrevocable license to use, reproduce, modify, adapt, publish, and distribute such content in any media."
+      },
+      {
+        "type": "paragraph",
+        "text": "We reserve the right to monitor, edit, or remove User Content if it violates these terms or is otherwise inappropriate."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "4. Limitation of Liability"
+      },
+      {
+        "type": "paragraph",
+        "text": "In no event shall britequant, nor any of its officers, directors, and employees, be liable for anything arising out of or in any way connected with your use of this website, whether such liability is under contract, tort, or otherwise. britequant, including its officers, directors, and employees, shall not be liable for any indirect, consequential, or special liability arising out of or in any way related to your use of this website."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "5. Indemnification"
+      },
+      {
+        "type": "paragraph",
+        "text": "You agree to indemnify, defend, and hold harmless britequant, its officers, directors, employees, and agents, from and against any claims, liabilities, damages, losses, and expenses arising out of or in connection with your use of the website, your violation of these terms, or your violation of any rights of another."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "6. External Links"
+      },
+      {
+        "type": "paragraph",
+        "text": "This website may contain links to third-party websites or services that are not owned or controlled by britequant. britequant has no control over, and assumes no responsibility for, the content, privacy policies, or practices of any third-party websites."
+      },
+      {
+        "type": "paragraph",
+        "text": "You acknowledge and agree that britequant shall not be responsible or liable, directly or indirectly, for any damage or loss caused or alleged to be caused by or in connection with the use of any content, goods, or services available on or through any such third-party websites."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "7. Changes to the Terms"
+      },
+      {
+        "type": "paragraph",
+        "text": "We reserve the right, at our sole discretion, to modify or replace these Terms at any time. When we make changes, we will update the effective date at the top of this page. Your continued use of the website after any such changes constitutes your acceptance of the new terms."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "8. Termination"
+      },
+      {
+        "type": "paragraph",
+        "text": "We may terminate or suspend access to our website immediately, without prior notice or liability, for any reason whatsoever, including without limitation if you breach these Terms."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "9. Governing Law"
+      },
+      {
+        "type": "paragraph",
+        "text": "These Terms shall be governed and construed in accordance with the laws of [Your Country/State], without regard to its conflict of law provisions."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "10. Contact Us"
+      },
+      {
+        "type": "paragraph",
+        "text": "If you have any questions about these Terms and Conditions, please contact us at:"
+      },
+      {
+        "type": "paragraph",
+        "text": "[email protected] 33 Queen Street, London, England, EC4R 1AP, United Kingdom +44 20 3727 5537"
+      }
+    ]
+  },
+  {
+    "id": "cookies",
+    "tab": "Cookies",
+    "title": "Cookie Policy",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Last updated: February 4, 2026"
+      },
+      {
+        "type": "paragraph",
+        "text": "This Cookie Policy explains how britequant.com uses cookies and similar technologies, in compliance with GDPR and the ePrivacy Directive."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "1. What Are Cookies?"
+      },
+      {
+        "type": "paragraph",
+        "text": "Cookies are small text files stored on your device when you visit a website. They help websites function properly and provide analytics."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "2. Types of Cookies We Use"
+      },
+      {
+        "type": "heading",
+        "level": 3,
+        "text": "a) Strictly Necessary Cookies"
+      },
+      {
+        "type": "paragraph",
+        "text": "Required for the Website to function. These cannot be disabled."
+      },
+      {
+        "type": "heading",
+        "level": 3,
+        "text": "b) Analytics Cookies"
+      },
+      {
+        "type": "paragraph",
+        "text": "Help us understand how users interact with the Website (e.g. page views, traffic sources)."
+      },
+      {
+        "type": "paragraph",
+        "text": "These cookies are used only with your consent."
+      },
+      {
+        "type": "heading",
+        "level": 3,
+        "text": "c) Functional Cookies"
+      },
+      {
+        "type": "paragraph",
+        "text": "Remember preferences to improve usability (if applicable)."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "3. Consent Management"
+      },
+      {
+        "type": "paragraph",
+        "text": "Upon your first visit, you will see a cookie consent banner allowing you to:"
+      },
+      {
+        "type": "list",
+        "items": [
+          {
+            "text": "Accept all cookies"
+          },
+          {
+            "text": "Reject non-essential cookies"
+          },
+          {
+            "text": "Customize cookie preferences"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "No non-essential cookies are placed before consent is given."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "4. Managing Cookies"
+      },
+      {
+        "type": "paragraph",
+        "text": "You can change or withdraw your consent at any time via:"
+      },
+      {
+        "type": "list",
+        "items": [
+          {
+            "text": "The cookie settings link on the Website"
+          },
+          {
+            "text": "Your browser settings"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "5. Third-Party Cookies"
+      },
+      {
+        "type": "paragraph",
+        "text": "Some cookies may be set by third-party services integrated into the Website (e.g. analytics providers). These providers process data according to their own privacy policies."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "6. Changes to This Policy"
+      },
+      {
+        "type": "paragraph",
+        "text": "We may update this Cookie Policy periodically. Changes will be posted here with an updated date."
+      }
+    ]
+  }
+]

@@ -1,0 +1,50 @@
+---
+import Icon from './Icon.astro';
+
+// The one button. scripts/action.ts decides its label, its side note and whether it is waiting.
+---
+
+<button class="action" id="action" type="button">
+  <span class="t-text-swap" id="actionLabel">Play with sound</span>
+  <span class="side"><small class="t-subtle-number" id="actionNote">13 min</small><Icon name="arrow-right-bold" class="arrow" /></span>
+</button>
+
+<style>
+  .action { position: relative; isolation: isolate; overflow: hidden; flex: none; display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); width: 100%; min-height: var(--control); margin-top: var(--space-3); padding-inline: var(--space-5); border-radius: var(--radius-md); background: var(--color-action); color: var(--color-on-action); box-shadow: var(--shadow-action); font-size: var(--text-lead); font-weight: var(--weight-semibold); transition: scale var(--dur-press) var(--ease-out), background-color var(--dur-state) var(--ease-out), color var(--dur-state) var(--ease-out); }
+  .action span { white-space: nowrap; }
+  .side { flex: 0 1 auto; min-width: 0; display: inline-flex; align-items: center; gap: var(--space-2); }
+  .side :global(.arrow) { display: none; width: var(--space-4); height: var(--space-4); }
+  .action[data-arrow] .side :global(.arrow) { display: inline-grid; }
+  /* Going back: the arrow leads the label from the left, where back controls live. */
+  .action[data-arrow="back"] { justify-content: flex-start; }
+  .action[data-arrow="back"] .side { order: -1; }
+  .action[data-arrow="back"] .side :global(.arrow) { transform: scaleX(-1); }
+  .action small { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: var(--text-small); font-weight: var(--weight-medium); font-variant-numeric: tabular-nums; }
+  .action:active { scale: var(--press-scale); }
+
+  /* Waiting: the button dims and fills from the left as the wait runs down. */
+  .action::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--color-wait-fill); transform: scaleX(var(--progress, 0)); transform-origin: left; transition: transform var(--dur-state) linear; opacity: 0; }
+  .action[data-waiting] { background: var(--color-wait); color: var(--color-text); box-shadow: none; cursor: default; }
+  .action[data-waiting]::before { opacity: 1; }
+  .action[data-waiting]:active { scale: 1; }
+
+  /* Hold to skip a wait: held, the fill races to the end; let go early and it falls back to where the wait had got to. */
+  .action[data-hold] { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: pointer; }
+  .action[data-holding]::before { transform: scaleX(1); transition: transform var(--hold-ms, 1200ms) linear; }
+  .action[data-holding], .action[data-hold][data-waiting]:active { scale: var(--press-scale); }
+
+  /* The moment access opens. */
+  .action[data-opened] { animation: open-up var(--dur-scene-long) var(--ease-out), halo 1.2s var(--ease-out); }
+  @keyframes open-up { 0% { scale: 0.96; } 55% { scale: 1.03; } }
+  @keyframes halo { from { box-shadow: 0 0 0 0 oklch(1 0 0 / 0.55); } to { box-shadow: 0 0 0 var(--space-6) oklch(1 0 0 / 0); } }
+
+  /* Once registered, the card about the call takes the button's place while the visitor watches. */
+  :global([data-registered][data-view="live"]) .action, :global([data-registered][data-view="notes"]) .action { display: none; }
+
+  /* The notes and the small print drop the trust line, so the button keeps a little room of its own. */
+  :global([data-view="legal"]) .action, :global([data-view="notes"]) .action { margin-block: var(--space-2); }
+
+  @media (min-width: 900px) {
+    .action { margin-top: var(--space-5); }
+  }
+</style>

@@ -1,0 +1,69 @@
+---
+// After access opens: how many spots are left, read from the server, and the one held for this visitor.
+// The count rolls down from the size of the beta to what is left. Under it, the hold on the visitor's own spot
+// runs down second by second: that is the real deadline, so it is the thing on this screen that always moves.
+---
+
+<div class="view view-places">
+  <div class="status"><span class="t-text-swap" id="placesLabel">Checking spots in the beta</span></div>
+
+  <div class="figure" aria-hidden="true">
+    <number-flow class="count" id="placesCount"></number-flow>
+    <p class="statement" id="placesNote"></p>
+  </div>
+  <!-- The same thing in one sentence, for a screen reader: the figure above is split for the eye. -->
+  <p class="spoken" id="placesSpoken" aria-live="polite"></p>
+
+  <div class="capacity" id="placesBar" aria-hidden="true">
+    <i class="taken"></i>
+    <span class="track"><i class="mine"></i></span>
+  </div>
+
+  <!-- The hold: a ring that empties and a clock that counts down, both from the server's expiry time. -->
+  <div class="hold" id="placesHold" hidden>
+    <svg class="ring" viewBox="0 0 36 36" aria-hidden="true">
+      <circle class="ring-track" cx="18" cy="18" r="15" pathLength="100"></circle>
+      <circle class="ring-left" id="placesRing" cx="18" cy="18" r="15" pathLength="100"></circle>
+    </svg>
+    <span class="hold-text" id="placesHoldText">Your spot is held for</span>
+    <number-flow-group class="clock" role="timer" aria-label="Time left on your hold">
+      <number-flow id="holdMinutes"></number-flow><span class="colon">:</span><number-flow id="holdSeconds"></number-flow>
+    </number-flow-group>
+  </div>
+</div>
+
+<style>
+  .figure { margin-top: var(--space-2); }
+  /* The one large figure on the page. */
+  .count { display: block; font-size: clamp(64px, 20vw, 88px); line-height: 0.9; letter-spacing: -0.045em; font-variant-numeric: tabular-nums; --number-flow-mask-height: 0.15em; }
+  .figure .statement { min-height: 0; margin-top: var(--space-2); font-size: var(--text-lead); line-height: 1.3; letter-spacing: var(--tracking-heading); }
+  .spoken { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  /* How full the beta is. The fill is the spots taken; the dot at its end is the one held for this visitor.
+     Both move with transforms, so the count rolling down never causes layout. */
+  /* The dot rides a full-width track moved by --taken; clipping just outside the bar stops that track from widening
+     the view, while leaving room for the dot and its ring. */
+  .capacity { --taken: 0; position: relative; height: var(--space-1); margin-top: var(--space-4); border-radius: var(--radius-full); background: var(--color-wait); overflow: clip; overflow-clip-margin: var(--space-4); }
+  .taken { position: absolute; inset: 0; border-radius: inherit; background: var(--color-ring); transform: scaleX(var(--taken)); transform-origin: left; transition: transform 1.3s var(--ease-out); }
+  .track { position: absolute; inset: 0; transform: translateX(calc(var(--taken) * 100%)); transition: transform 1.3s var(--ease-out); }
+  .mine { position: absolute; top: 50%; left: 0; width: var(--space-3); height: var(--space-3); margin: calc(var(--space-3) / -2) 0 0 calc(var(--space-3) / -2); border-radius: var(--radius-full); background: var(--color-text); scale: 0; transition: scale var(--dur-scene) var(--ease-out); }
+  .capacity[data-held] .mine { scale: 1; }
+  .capacity[data-held] .mine::after { --ring-x: 2.4; --ring-y: 2.4; content: ""; position: absolute; inset: 0; border-radius: inherit; border: 1px solid var(--color-text); animation: ring-pulse 1.8s var(--ease-out) 600ms infinite; }
+
+  .hold { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--space-3); margin-top: var(--space-4); padding-top: var(--space-3); border-top: var(--hairline) solid var(--color-line); animation: rise var(--dur-scene) var(--ease-out); }
+  .hold[hidden] { display: none; }
+  .ring { width: var(--space-6); height: var(--space-6); transform: rotate(-90deg); }
+  .ring circle { fill: none; stroke-width: 3.5; }
+  .ring-track { stroke: var(--color-wait); }
+  .ring-left { stroke: var(--color-text); stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: var(--used, 0); transition: stroke-dashoffset 1s linear; }
+  .hold-text { font-size: var(--text-small); }
+  .clock { display: inline-flex; align-items: baseline; font-size: var(--text-title, 28px); line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .colon { padding-inline: 0.04em; }
+  /* The last minute: the clock and the ring keep moving, and the words say what is at stake. */
+  .hold[data-ending] .ring-left { animation: ending 1s var(--ease-move) infinite alternate; }
+  @keyframes ending { to { opacity: 0.45; } }
+
+  @media (min-width: 900px) {
+    .figure { margin-top: var(--space-3); }
+  }
+</style>

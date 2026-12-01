@@ -1,0 +1,30 @@
+---
+// The close control for a view that opens over the briefing (the notes, the small print).
+// It follows the iOS sheet pattern: a small filled circle with a cross, in the top trailing corner,
+// with a tap area of the full 44px. Pulling the sheet down and Escape do the same thing.
+import Icon from './Icon.astro';
+
+interface Props {
+  id: string;
+  label: string;
+}
+
+const { id, label } = Astro.props;
+---
+
+<button class="close" id={id} type="button" aria-label={label}>
+  <span class="disc"><Icon name="x-bold" /></span>
+</button>
+
+<style>
+  /* The tap area is 44px; the visible disc is 30px and sits flush with the content's right edge. */
+  .close { flex: none; display: grid; place-items: center; width: var(--hit-min); height: var(--hit-min); margin-right: calc((30px - var(--hit-min)) / 2); }
+  .disc { display: grid; place-items: center; width: 30px; height: 30px; border-radius: var(--radius-full); background: var(--color-raised); box-shadow: var(--shadow-raised); transition: scale var(--dur-press) var(--ease-out), background-color var(--dur-state) var(--ease-out); }
+  .disc :global(.icon) { width: 12px; height: 12px; }
+  .close:active .disc { scale: 0.94; background: var(--color-wait-fill); }
+
+  /* On desktop these views are part of the side panel, so there is nothing to close. */
+  @media (min-width: 900px) {
+    .close { display: none; }
+  }
+</style>

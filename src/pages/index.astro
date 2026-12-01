@@ -1,0 +1,23 @@
+---
+// The whole funnel is this one page: the film on top, the sheet under it, and one view of the sheet showing at a time.
+import Film from '../components/Film.astro';
+import Sheet from '../components/Sheet.astro';
+import Views from '../components/Views.astro';
+import Base from '../layouts/Base.astro';
+import '../styles/layout.css';
+
+export const prerender = true;
+---
+
+<Base title="britequant · AI reads the market. You make every call." description="A 13-minute briefing on an AI that sends you trade signals while your money stays in your own broker account.">
+  <main class="page" id="page" data-view="intro" data-playback="idle" data-film="full">
+    <Film />
+    <Sheet>
+      <Views />
+    </Sheet>
+  </main>
+</Base>
+
+<script>
+  import '../scripts/main';
+</script>

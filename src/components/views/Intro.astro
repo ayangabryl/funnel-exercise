@@ -1,0 +1,25 @@
+---
+// First screen: what this is, how long it takes, and when access opens.
+import { formatTime, gates, notes, video } from '../../config/funnel';
+import Icon from '../Icon.astro';
+---
+
+<div class="view view-intro">
+  <h1 class="headline" id="headline">
+    <span class="line dim" id="headlineLead">AI reads the market.</span>
+    <span class="line" id="headlineKey">You make every call.</span>
+  </h1>
+  <p class="sub" id="introSub">A {video.minutes}-minute briefing. Access opens at {formatTime(gates.access)}.</p>
+  <!-- What is inside, without giving it away: the points are revealed one by one as the film reaches them. -->
+  <p class="inside"><span class="label"><Icon name="lock-simple-fill" />{notes.length} points</span><span>unlocked as you watch</span></p>
+</div>
+
+<style>
+  .line { display: block; animation: rise var(--dur-scene) var(--ease-out) 200ms both; }
+  .line + .line { animation-delay: 320ms; }
+  .dim { color: var(--color-text-dim); }
+  .label :global(.icon) { width: 12px; height: 12px; }
+  .sub { margin-top: var(--space-2); font-variant-numeric: tabular-nums; }
+  .inside { display: flex; align-items: center; gap: var(--space-2); margin-top: var(--space-3); font-weight: var(--weight-medium); animation: rise var(--dur-scene) var(--ease-out) 440ms both; }
+  .label { display: inline-flex; align-items: center; gap: var(--space-1); padding: 2px var(--space-2); border-radius: var(--radius-full); background: var(--color-raised); box-shadow: var(--shadow-raised); font-size: var(--text-caption); }
+</style>

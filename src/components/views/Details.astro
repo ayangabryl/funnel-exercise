@@ -1,0 +1,57 @@
+---
+// Step 2: three questions, one at a time, while the film keeps playing above.
+import Consent from '../Consent.astro';
+import Field from '../Field.astro';
+import FieldError from '../FieldError.astro';
+---
+
+<form class="view view-details" id="details" novalidate>
+  <h2 class="headline" id="detailsTitle">Three details,<br />then one call.</h2>
+  <div class="progress" id="detailsProgress" aria-hidden="true"><i data-on></i><i></i><i></i></div>
+
+  <div class="questions">
+    <fieldset class="question" data-position="now">
+      <legend>Your name</legend>
+      <Field id="firstName" label="First name" autocomplete="given-name" />
+      <Field id="lastName" label="Last name" autocomplete="family-name" />
+    </fieldset>
+    <fieldset class="question" data-position="next" inert>
+      <legend>Your email</legend>
+      <Field id="email" label="Email, for your access details" type="email" autocomplete="email" />
+    </fieldset>
+    <fieldset class="question" data-position="next" inert>
+      <legend>Your phone</legend>
+      <Field id="phone" label="Phone, with country code" type="tel" autocomplete="tel" enterkeyhint="done" />
+      <Consent id="consent">A specialist may call, email or text me about this. I can opt out at any time.</Consent>
+    </fieldset>
+  </div>
+
+  <FieldError id="details-error" />
+
+  <!-- Honeypot: people never see or reach this field; bots fill it in. -->
+  <div class="trap" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off" /></div>
+</form>
+
+<style>
+  .progress { display: flex; gap: var(--space-1); margin-top: var(--space-4); }
+  .progress i { flex: 1; height: var(--space-1); border-radius: var(--radius-full); background: var(--color-track); transition: background-color var(--dur-state) var(--ease-out); }
+  .progress i[data-on] { background: var(--color-text); }
+
+  /* The questions slide past like cards; only the current one takes up height. */
+  /* Padded and pulled back by the same amount, so a focus ring on a field is never cut (Safari has no clip margin). */
+  .questions { position: relative; margin: calc(-1 * var(--space-2)); padding: var(--space-2); overflow: clip; }
+  .question { min-width: 0; padding: 0; border: 0; transition: opacity var(--dur-state) var(--ease-out), translate var(--dur-scene) var(--ease-out); }
+  .question:not([data-position="now"]) { position: absolute; inset: var(--space-2) var(--space-2) auto; opacity: 0; pointer-events: none; }
+  .question[data-position="next"] { translate: var(--space-7) 0; }
+  .question[data-position="past"] { translate: calc(-1 * var(--space-7)) 0; }
+  legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+  .trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+  :global([data-keyboard]) .headline { display: none; }
+  :global([data-keyboard]) .progress { margin-top: 0; }
+
+  @media (min-width: 900px) {
+    .progress { margin-top: var(--space-5); }
+  }
+</style>

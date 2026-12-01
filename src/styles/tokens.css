@@ -1,0 +1,113 @@
+/* Design tokens. Components use the roles and scales below, never a raw colour or pixel value. */
+:root {
+  color-scheme: dark;
+
+  /* Primitives */
+  --blue-600: #2440e6;
+  --blue-700: #1a2fb8;
+  --ink-950: #0b0f1e;
+  --ink-600: #454b5e;
+  --mist-200: #dfe2ec;
+  --red-600: #c8102e;
+  --white: #ffffff;
+
+  /* Colour roles */
+  --color-film: var(--ink-950);
+  /* What sits on the film is always white, whatever the sheet's theme. */
+  --color-on-film: var(--white);
+  --color-film-track: oklch(1 0 0 / 0.3);
+  --color-sheet: var(--blue-600);
+  --color-text: var(--white);
+  --color-text-dim: oklch(1 0 0 / 0.62);
+  --color-text-soft: oklch(1 0 0 / 0.8);
+  --color-line: oklch(1 0 0 / 0.24);
+  --color-track: oklch(1 0 0 / 0.3);
+  --color-ring: oklch(1 0 0 / 0.5);
+  --color-action: var(--white);
+  --color-on-action: var(--blue-700);
+  --color-wait: oklch(1 0 0 / 0.16);
+  --color-wait-fill: oklch(1 0 0 / 0.22);
+  --color-field: var(--white);
+  --color-on-field: var(--ink-950);
+  --color-alert: var(--red-600);
+  /* Raised controls (answers, chips, the tab thumb, the close disc) and what a picked one looks like.
+     On the cobalt sheet they are flat tints. They are roles, so a second theme only has to restate these values. */
+  --color-raised: var(--color-wait);
+  --shadow-raised: none;
+  --shadow-action: none;
+  --color-thumb: var(--white);
+  --color-on-thumb: var(--blue-700);
+  --color-picked: var(--white);
+  --color-on-picked: var(--blue-600);
+  --focus-ring: var(--white);
+  --focus-width: 3px;
+  /* The card about the call, shown once registered: a white card, like the button whose place it takes. */
+  --color-card: var(--white);
+  --color-on-card: var(--blue-700);
+  --shadow-card: none;
+  --color-scrim: oklch(0 0 0 / 0.5);
+  --color-chip: oklch(0 0 0 / 0.55);
+
+  /* Space: 4px grid */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+
+  /* Sizes */
+  --hit-min: 44px;
+  --control: 60px;
+  --hairline: 1px;
+  --panel: 464px;
+  --film-ratio-max: 125vw;
+  --film-compact: calc(56.25vw + var(--space-5));
+  /* The least the film shrinks to: its chapter bars and the brand line, plus the sheet's overlap. */
+  --film-strip: calc(var(--space-7) + var(--space-5));
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+
+  /* Radius */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 28px;
+  --radius-full: 9999px;
+
+  /* Type: Inter, one family */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --text-headline: clamp(24px, 6.9vw, 38px);
+  --text-heading: 20px;
+  --text-lead: 18px;
+  --text-body: 16px;
+  --text-small: 14px;
+  --text-caption: 13px;
+  --leading-headline: 1.12;
+  --leading-body: 1.5;
+  --tracking-headline: -0.022em;
+  --tracking-heading: -0.015em;
+  /* One weight: Inter Medium. Hierarchy comes from size and from how bright the text is, not from bold. */
+  --weight-regular: 500;
+  --weight-medium: 500;
+  --weight-semibold: 500;
+  --weight-bold: 500;
+
+  /* The check mark (Phosphor check-bold, MIT), used as a mask by ticks and checkboxes */
+  --icon-check: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 256 256%22%3E%3Cpath fill=%22black%22 d=%22m232.49 80.49l-128 128a12 12 0 0 1-17 0l-56-56a12 12 0 1 1 17-17L96 183L215.51 63.51a12 12 0 0 1 17 17Z%22/%3E%3C/svg%3E");
+
+  /* A padlock (Phosphor lock-simple-fill, MIT), used as a mask on points not reached yet */
+  --icon-lock: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 256 256%22%3E%3Cpath fill=%22black%22 d=%22M208 80h-32V56a48 48 0 0 0-96 0v24H48a16 16 0 0 0-16 16v112a16 16 0 0 0 16 16h160a16 16 0 0 0 16-16V96a16 16 0 0 0-16-16M96 56a32 32 0 0 1 64 0v24H96Z%22/%3E%3C/svg%3E");
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-move: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --dur-press: 120ms;
+  --dur-state: 240ms;
+  --dur-scene: 600ms;
+  --dur-scene-long: 900ms;
+  --press-scale: 0.97;
+}

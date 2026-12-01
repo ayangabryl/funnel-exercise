@@ -1,0 +1,37 @@
+---
+// One legal document's text: headings, paragraphs and lists, in the order they were written.
+// Used by the small print in the sheet and by the full page, so both always show the same words.
+import type { LegalBlock } from '../config/legal';
+
+interface Props {
+  blocks: LegalBlock[];
+}
+
+const { blocks } = Astro.props;
+---
+
+{
+  blocks.map((block) => {
+    if (block.type === 'heading') return <h3 class="legal-heading">{block.text}</h3>;
+    if (block.type === 'paragraph') return <p class="legal-paragraph">{block.text}</p>;
+    return (
+      <ul class="legal-list">
+        {block.items.map((item) => (
+          <li>
+            {item.lead && <b>{item.lead} </b>}
+            {item.text}
+          </li>
+        ))}
+      </ul>
+    );
+  })
+}
+
+<style is:global>
+  /* Global on purpose: the same text is styled the same wherever it is placed. */
+  .legal-heading { margin-top: var(--space-4); font-size: var(--text-small); color: var(--color-text); }
+  .legal-paragraph, .legal-list { margin-top: var(--space-2); font-size: var(--text-small); color: var(--color-text-soft); }
+  .legal-heading:first-child, .legal-paragraph:first-child { margin-top: 0; }
+  .legal-list { display: grid; gap: var(--space-1); padding-left: var(--space-4); list-style: disc; }
+  .legal-list b { color: var(--color-text); }
+</style>

@@ -1,0 +1,32 @@
+---
+// The blue sheet under the film. It holds every view, and below them the one button and the trust line,
+// which stay in the same place from the first screen to the last.
+import ActionButton from './ActionButton.astro';
+import CallActivity from './CallActivity.astro';
+import TrustLine from './TrustLine.astro';
+---
+
+<section class="sheet" id="sheet">
+  <!-- The grip shows where the sheet can be dragged: up for the notes, down to close them. -->
+  <span class="grip" aria-hidden="true"></span>
+  <slot />
+  <CallActivity />
+  <ActionButton />
+  <TrustLine />
+</section>
+
+<style>
+  .sheet { position: relative; z-index: 4; display: flex; flex-direction: column; padding: var(--space-5) var(--space-4) calc(var(--space-1) + var(--safe-bottom)); border-radius: var(--radius-lg) var(--radius-lg) 0 0; background: var(--color-sheet); animation: rise var(--dur-scene-long) var(--ease-out) both; }
+
+  /* More sheet directly under the sheet, so pulling it up never shows what is behind it. */
+  .sheet::after { content: ""; position: absolute; inset: 100% 0 auto; height: 100vh; background: inherit; pointer-events: none; }
+  /* The list of notes is the tallest view; it starts a little higher so all eight rows fit an iPhone with Safari's bars showing. */
+  :global([data-view="notes"]) .sheet { padding-top: var(--space-4); }
+  .grip { position: absolute; top: var(--space-2); left: 50%; width: var(--space-6); height: var(--space-1); margin-left: calc(-1 * var(--space-4)); border-radius: var(--radius-full); background: var(--color-track); opacity: 0; transition: opacity var(--dur-state) var(--ease-out); }
+  :global([data-draggable]) .grip { opacity: 1; }
+
+  @media (min-width: 900px) {
+    .grip { display: none; }
+    .sheet { padding: var(--space-7) var(--space-6) var(--space-3) var(--space-7); border-radius: var(--radius-lg) 0 0 var(--radius-lg); }
+  }
+</style>

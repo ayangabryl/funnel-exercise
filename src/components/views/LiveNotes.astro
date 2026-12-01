@@ -1,0 +1,49 @@
+---
+// While the film plays: the point being made right now, and a tick for each point covered.
+import { checkpoints, notes } from '../../config/funnel';
+---
+
+<div class="view view-live">
+  <div class="status"><span class="t-text-swap" id="liveLabel">Listening</span><span class="t-subtle-number" id="clock">0:00</span></div>
+  <p class="statement" id="note" aria-live="polite"></p>
+  <!-- A checkpoint takes the place of the ticks until it is answered or skipped: one question, one tap. -->
+  {checkpoints.map((checkpoint) => (
+    <div class="checkpoint" data-checkpoint={checkpoint.id} hidden>
+      <p><span>{checkpoint.ask}</span><button type="button" class="skip" data-skip>Skip</button></p>
+      <div class="answers">
+        {checkpoint.answers.map((answer) => <button type="button" data-answer={answer.label}>{answer.label}</button>)}
+      </div>
+    </div>
+  ))}
+  <button class="points" id="pointsOpen" type="button" aria-label="See all points">
+    {notes.map((_, index) => <i class="tick" style={`--n:${index}`} />)}
+    <span id="pointsCount">0 of {notes.length} points</span>
+  </button>
+</div>
+
+<style>
+  .statement { margin-top: var(--space-1); }
+  /* Eight ticks and the count share one row, so the ticks give a little on the narrowest phones. */
+  .points { --tick: clamp(18px, 5.6vw, var(--space-5)); display: flex; align-items: center; gap: clamp(var(--space-1), 1.8vw, var(--space-2)); width: 100%; min-height: var(--hit-min); margin-top: var(--space-1); font-size: var(--text-small); font-variant-numeric: tabular-nums; text-align: left; }
+  .points .tick { width: var(--tick); height: var(--tick); }
+  .points span { flex: none; margin-left: auto; white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; }
+  .checkpoint { margin-top: var(--space-2); animation: rise var(--dur-state) var(--ease-out); }
+  .checkpoint p { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-height: var(--space-6); font-size: var(--text-small); font-weight: var(--weight-medium); }
+  /* Skip is small to look at and full size to touch. */
+  .skip { position: relative; flex: none; color: var(--color-text-soft); text-decoration: underline; text-underline-offset: 3px; }
+  .skip::after { content: ""; position: absolute; inset: calc(-1 * var(--space-3)) calc(-1 * var(--space-3)); }
+  .answers { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: var(--space-2); margin-top: var(--space-1); }
+  .answers button { min-height: var(--hit-min); border-radius: var(--radius-md); background: var(--color-raised); box-shadow: var(--shadow-raised); font-weight: var(--weight-semibold); transition: scale var(--dur-press) var(--ease-out), background-color var(--dur-state) var(--ease-out), color var(--dur-state) var(--ease-out); }
+  .answers button:active { scale: var(--press-scale); }
+  .answers button[data-picked] { background: var(--color-picked); color: var(--color-on-picked); box-shadow: none; }
+  /* While a question is up, the ticks give it their place, so the sheet barely changes height. */
+  .view-live[data-asking] .points { display: none; }
+  .tick[data-on] { animation: tick-pop var(--dur-scene) var(--ease-out); }
+  /* When access opens, the ticks ripple once from left to right. */
+  :global([data-open]) .tick { animation: ripple var(--dur-scene) var(--ease-out) calc(var(--n) * 70ms); }
+
+  @media (min-width: 900px) {
+    .points { display: none; }
+    .statement { margin-top: var(--space-3); }
+  }
+</style>

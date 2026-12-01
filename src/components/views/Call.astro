@@ -1,0 +1,38 @@
+---
+// Step 3: the lead is already sent. This says who calls, when, for how long and why, before it rings.
+// After a short wait the button takes an ordinary tap; holding it skips the wait. No tick box.
+import Icon from '../Icon.astro';
+import Told from '../Told.astro';
+---
+
+<div class="view view-call">
+  <h2 class="headline">One call, then you’re set.</h2>
+  <div class="caller">
+    <span class="ring"><Icon name="phone-fill" /></span>
+    <span><b>A britequant specialist</b><small id="callNumber">will call the number you gave</small></span>
+  </div>
+  <dl>
+    <div><dt>When</dt><dd>Within about 20 minutes, in business hours</dd></div>
+    <div><dt>How long</dt><dd>About five minutes</dd></div>
+  </dl>
+  <Told />
+  <p class="agree">Confirming means you understand a specialist will call to verify your identity before access.</p>
+</div>
+
+<style>
+  .caller { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: var(--space-4); margin-top: var(--space-4); }
+  .ring { position: relative; display: grid; place-items: center; width: var(--control); height: var(--control); border-radius: var(--radius-full); background: var(--color-text); color: var(--color-sheet); }
+  /* The rings stay inside the sheet's side padding, so they are never cut at its edge. */
+  .ring::before, .ring::after { --ring-x: 1.45; --ring-y: 1.45; content: ""; position: absolute; inset: 0; border-radius: inherit; border: 2px solid var(--color-ring); animation: ring-pulse 1.8s var(--ease-out) infinite; }
+  .ring::after { animation-delay: 0.6s; }
+  .ring :global(.icon) { animation: ringing 1.8s var(--ease-move) infinite; }
+  b { display: block; font-size: var(--text-lead); font-weight: var(--weight-semibold); }
+  small { font-size: var(--text-small); font-variant-numeric: tabular-nums; }
+
+  dl { margin-top: var(--space-3); }
+  dl div { display: grid; grid-template-columns: var(--space-9) 1fr; gap: var(--space-3); padding-block: var(--space-2); border-top: var(--hairline) solid var(--color-line); }
+  dd { margin: 0; }
+  .agree { padding-top: var(--space-3); border-top: var(--hairline) solid var(--color-line); font-size: var(--text-small); }
+
+  @keyframes ringing { 0%, 60%, 100% { rotate: 0deg; } 10%, 30% { rotate: -14deg; } 20%, 40% { rotate: 14deg; } }
+</style>

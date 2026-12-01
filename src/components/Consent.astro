@@ -1,0 +1,25 @@
+---
+// A visible box the visitor ticks themselves. The reference funnel hid its consent and pre-ticked it.
+import FieldError from './FieldError.astro';
+
+interface Props {
+  id: string;
+}
+
+const { id } = Astro.props;
+---
+
+<label class="consent">
+  <input type="checkbox" id={id} name={id} aria-describedby={`${id}-error`} />
+  <span><slot /></span>
+</label>
+<FieldError id={`${id}-error`} />
+
+<style>
+  .consent { display: flex; gap: var(--space-3); align-items: flex-start; min-height: var(--hit-min); margin-top: var(--space-4); font-size: var(--text-small); cursor: pointer; }
+  input { appearance: none; flex: none; display: grid; place-items: center; width: var(--space-5); height: var(--space-5); margin: 1px 0 0; border-radius: var(--radius-sm); box-shadow: inset 0 0 0 2px var(--color-text); cursor: pointer; transition: background-color var(--dur-state) var(--ease-out); }
+  input::after { content: ""; width: 66%; height: 66%; background: var(--color-sheet); mask: var(--icon-check) center / contain no-repeat; opacity: 0; scale: 0.6; transition: opacity var(--dur-press) var(--ease-out), scale var(--dur-state) var(--ease-out); }
+  input:checked { background: var(--color-text); }
+  input:checked::after { opacity: 1; scale: 1; }
+  input:focus-visible, input[aria-invalid="true"] { outline: var(--focus-width) solid var(--focus-ring); outline-offset: 3px; }
+</style>

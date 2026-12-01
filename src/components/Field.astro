@@ -1,0 +1,24 @@
+---
+// A labelled input with room for one error message under it.
+import FieldError from './FieldError.astro';
+
+interface Props {
+  id: string;
+  label: string;
+  type?: 'text' | 'email' | 'tel';
+  autocomplete: string;
+  enterkeyhint?: 'next' | 'done';
+}
+
+const { id, label, type = 'text', autocomplete, enterkeyhint = 'next' } = Astro.props;
+---
+
+<label for={id}>{label}</label>
+<input id={id} name={id} type={type} inputmode={type === 'text' ? undefined : type} autocomplete={autocomplete} enterkeyhint={enterkeyhint} aria-describedby={`${id}-error`} />
+<FieldError id={`${id}-error`} />
+
+<style>
+  label { display: block; margin-top: var(--space-4); font-weight: var(--weight-medium); }
+  input { width: 100%; min-height: var(--control); margin-top: var(--space-2); padding-inline: var(--space-4); border: 0; border-radius: var(--radius-md); background: var(--color-field); color: var(--color-on-field); font-size: var(--text-heading); }
+  input[aria-invalid="true"] { box-shadow: inset 0 0 0 3px var(--color-alert); }
+</style>

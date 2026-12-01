@@ -1,0 +1,49 @@
+/* The page shell: how the film and the sheet share the screen in each view, with the keyboard up, and on desktop.
+   The page element carries the state (data-view, data-film, data-playback, data-keyboard); components style themselves. */
+
+.page { display: flex; flex-direction: column; height: var(--viewport-height, 100dvh); overflow: clip; }
+
+/* Phone: the film takes what the sheet leaves, up to 4:5 so the burned-in captions are not cut. */
+.film { flex: 1000 1 0; min-height: 0; max-height: var(--film-ratio-max); view-transition-name: film; }
+.sheet { flex: 1 1 auto; min-height: 0; margin-top: calc(-1 * var(--space-5)); view-transition-name: sheet; transition: transform var(--dur-state) var(--ease-drawer); }
+/* While the sheet can be dragged, touches on it are ours. The view needs the rule too: it is a scroll container,
+   and touch-action stops being inherited at one. */
+[data-draggable] .sheet, [data-draggable] .view { touch-action: none; }
+[data-scrolls] { touch-action: pan-y; }
+
+/* One view shows at a time. If a view cannot fit (a very small phone, very long text), it scrolls inside the sheet
+   so the button under it never leaves the screen. */
+.view { display: none; flex: 1 1 auto; min-height: 0; flex-direction: column; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+/* A scrolling box cuts off whatever reaches past its edge: focus rings, pulsing rings, a shaking field.
+   So the box is widened to the sheet's own edges and padded back by the same amount: nothing moves, nothing is cut. */
+.view { margin: calc(-1 * var(--space-2)) calc(-1 * var(--space-4)); padding: var(--space-2) var(--space-4); }
+[data-view="intro"] .view-intro,
+[data-view="live"] .view-live,
+[data-view="places"] .view-places,
+[data-view="notes"] .view-notes,
+[data-view="details"] .view-details,
+[data-view="call"] .view-call,
+[data-view="done"] .view-done,
+[data-view="legal"] .view-legal { display: flex; }
+.view-intro, .view-live, .view-places { justify-content: center; }
+
+/* Once the sheet needs room, the film drops to its full 16:9 frame above it. */
+[data-film="compact"] .film { flex: 0 1000 var(--film-compact); min-height: var(--film-strip); }
+[data-film="compact"] .film :is(img, video) { object-position: top; }
+
+/* Keyboard up: the film gives way first, so the field and the button stay in view. */
+[data-keyboard] .sheet { padding-bottom: var(--space-3); touch-action: pan-y; }
+
+/* Desktop: the film takes the stage, the sheet becomes a side panel and the notes stay open. */
+@media (min-width: 900px) {
+  .page { flex-direction: row; }
+  .page .film { flex: 1 1 0; max-height: none; min-height: 0; }
+  .page .film :is(img, video) { object-position: center; }
+  .page .sheet { flex: none; width: var(--panel); margin: 0 0 0 calc(-1 * var(--space-5)); justify-content: flex-end; }
+  .page .view { flex: none; overflow: visible; margin: 0; padding: 0; }
+  /* The small print is long: it fills the panel from the top and scrolls inside it, under its title and tabs. */
+  .page .view-legal { flex: 1 1 auto; min-height: 0; overflow: hidden; }
+  [data-view="intro"] .view-notes, [data-view="live"] .view-notes, [data-view="places"] .view-notes { display: flex; margin-top: var(--space-6); }
+}
+
+::view-transition-group(film), ::view-transition-group(sheet) { animation-duration: var(--dur-scene); animation-timing-function: var(--ease-out); }

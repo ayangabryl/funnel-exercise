@@ -1,0 +1,20 @@
+---
+// What the visitor told us on the way here, as the specialist will read it. Shown on the call step and again on
+// the next steps, so the visitor can always see what was sent. Only their own answers appear; with none, it stays hidden.
+import { checkpoints } from '../config/funnel';
+---
+
+<div class="told" data-told hidden>
+  <p>The specialist will already know:</p>
+  <div class="chips">
+    {checkpoints.flatMap((checkpoint) => checkpoint.answers.map((answer) => <span data-checkpoint={checkpoint.id} data-answer={answer.label} hidden>{answer.chip}</span>))}
+    <span class="more" data-told-more hidden></span>
+  </div>
+</div>
+
+<style>
+  .told { padding-block: var(--space-3); border-top: var(--hairline) solid var(--color-line); font-size: var(--text-small); }
+  .chips { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-2); }
+  .chips span { display: inline-flex; align-items: center; min-height: var(--space-6); padding-inline: var(--space-3); border-radius: var(--radius-full); background: var(--color-raised); box-shadow: var(--shadow-raised); font-weight: var(--weight-medium); }
+  .chips .more { background: none; box-shadow: none; padding-inline: 0; color: var(--color-text-soft); }
+</style>

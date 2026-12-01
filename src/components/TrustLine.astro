@@ -1,0 +1,21 @@
+---
+// One reassuring line under the button, and the way to the small print.
+// From the moment details are asked for, a lock sits beside it: the connection is encrypted, and that is worth saying.
+import Icon from './Icon.astro';
+---
+
+<p class="trust">
+  <Icon name="lock-simple-fill" class="lock" />
+  <span class="t-subtle-number" id="trust">Free to watch. No payment on this page.</span>
+  <button type="button" id="smallPrintOpen">Small print</button>
+</p>
+
+<style>
+  .trust { flex: none; display: flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: var(--hit-min); font-size: clamp(11px, 3.4vw, var(--text-caption)); font-variant-numeric: tabular-nums; }
+  span { white-space: nowrap; }
+  .trust :global(.lock) { display: none; width: 14px; height: 14px; margin-right: calc(-1 * var(--space-1)); }
+  :global([data-view="places"]) .trust :global(.lock), :global([data-view="details"]) .trust :global(.lock) { display: inline-grid; }
+  button { flex: none; min-height: var(--hit-min); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+  /* The notes and the small print open over the briefing and need the room; the line adds nothing there. */
+  :global([data-view="legal"]) .trust, :global([data-view="notes"]) .trust, :global([data-keyboard]) .trust { display: none; }
+</style>

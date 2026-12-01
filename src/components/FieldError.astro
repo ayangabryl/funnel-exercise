@@ -1,0 +1,14 @@
+---
+// The message under a field or a consent box. Empty and hidden until scripts/form.ts fills it.
+interface Props {
+  id: string;
+}
+import Icon from './Icon.astro';
+---
+
+<p class="error" id={Astro.props.id} role="alert" hidden><Icon name="warning-circle-fill" /><span></span></p>
+
+<style>
+  .error { display: flex; align-items: center; gap: var(--space-2); margin-top: var(--space-2); font-size: var(--text-small); font-weight: var(--weight-medium); }
+  .error :global(.icon) { width: var(--space-4); height: var(--space-4); }
+</style>

@@ -1,0 +1,54 @@
+---
+// The small print in full, on its own address for ad platforms and for anyone who wants to read it all.
+// It keeps the funnel's look: the same sheet, the same type, a way straight back to the briefing.
+import Icon from '../components/Icon.astro';
+import LegalText from '../components/LegalText.astro';
+import { brand } from '../config/funnel';
+import { legalDocuments } from '../config/legal';
+import Base from '../layouts/Base.astro';
+
+export const prerender = true;
+---
+
+<Base title={`Small print · ${brand}`} description="Results disclaimer, privacy policy, terms and conditions, and cookie policy.">
+  <div class="page">
+    <header>
+      <a class="back" href="/"><Icon name="arrow-left-bold" />Back to the briefing</a>
+      <b>{brand}</b>
+    </header>
+
+    <main class="sheet">
+      <h1 class="headline">The small print</h1>
+      <nav aria-label="Documents">
+        {legalDocuments.map((document) => <a href={`#${document.id}`}>{document.tab}</a>)}
+      </nav>
+      {legalDocuments.map((document) => (
+        <section id={document.id}>
+          <h2>{document.title}</h2>
+          <LegalText blocks={document.blocks} />
+        </section>
+      ))}
+    </main>
+  </div>
+</Base>
+
+<style is:global>
+  /* This page reads top to bottom, so unlike the funnel it scrolls. */
+  body { overflow: auto; background: var(--color-film); }
+</style>
+
+<style>
+  .page { max-width: 720px; margin-inline: auto; padding: 0 var(--space-4) var(--space-7); }
+  header { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-height: var(--space-8); }
+  header b { font-weight: var(--weight-semibold); letter-spacing: var(--tracking-heading); }
+  .back { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--hit-min); padding-inline: var(--space-4); border-radius: var(--radius-full); background: var(--color-action); color: var(--color-on-action); font-size: var(--text-small); font-weight: var(--weight-semibold); text-decoration: none; transition: scale var(--dur-press) var(--ease-out); }
+  .back:active { scale: var(--press-scale); }
+  .back :global(.icon) { width: var(--space-4); height: var(--space-4); }
+
+  .sheet { padding: var(--space-6) var(--space-5) var(--space-7); border-radius: var(--radius-lg); background: var(--color-sheet); animation: rise var(--dur-scene-long) var(--ease-out) both; }
+  nav { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-4); }
+  nav a { display: inline-flex; align-items: center; min-height: var(--hit-min); padding-inline: var(--space-4); border-radius: var(--radius-full); background: var(--color-wait); font-size: var(--text-small); font-weight: var(--weight-semibold); text-decoration: none; }
+  section { margin-top: var(--space-6); padding-top: var(--space-5); border-top: var(--hairline) solid var(--color-line); scroll-margin-top: var(--space-4); }
+  h2 { font-size: var(--text-heading); font-weight: var(--weight-semibold); letter-spacing: var(--tracking-heading); }
+  h2 { margin-bottom: var(--space-3); }
+</style>
